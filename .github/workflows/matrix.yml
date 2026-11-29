@@ -19,7 +19,7 @@ jobs:
               uses: actions/checkout@v7
 
             - name: Setup Go Lang
-              uses: actions/setup-go@v7
+              uses: actions/setup-go@v6
               with:
                 go-version: ${{ matrix.go }}
                 cache-dependeny-path: backend/go.sum
