@@ -1,7 +1,11 @@
-name: Go Linter
+# Goal: To install the multiple versions of the GO and do linting for the multiple versions
+
+
+name: Go linter
 
 on:
-  workflow_dispatch:
+    workflow_dispatch:
+
 
 jobs:
     code-format:
@@ -9,21 +13,25 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                go: ['1.25', '1.26']
+                go : ['1.22', '1.23', '1.24']
         steps:
             - name: Code Checkout
               uses: actions/checkout@v7
 
-            - name: Setup Go
-              uses: actions/setup-go@v6
+            - name: Setup Go Lang
+              uses: actions/setup-go@v7
               with:
-                go-version: ${{ matrix.go }}
-                cache-dependency-path: backend/go.sum
+                go-version-file: 'go.mod'
+                cache-dependeny-path: 'go.sum'
 
-            - name: Run Go Formatter
-              run: go fmt ./...
+            - name: Run Go formatter
+              run: go fmt
               working-directory: backend
 
-            - name: Run Go Vet
-              run: go vet ./...
+            - name: Run go vetter
+              run: go vet
+              working-directory: backend
+
+            - name: Run Go test
+              run: go test
               working-directory: backend
