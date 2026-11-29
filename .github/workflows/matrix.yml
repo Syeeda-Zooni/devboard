@@ -22,7 +22,7 @@ jobs:
               uses: actions/setup-go@v6
               with:
                 go-version: ${{ matrix.go }}
-                cache-dependeny-path: backend/go.sum
+                cache-dependency-path: backend/go.sum
 
             - name: Run Go formatter
               run: go fmt ./...
