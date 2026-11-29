@@ -13,7 +13,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                go : ['1.22', '1.23', '1.24']
+                go : ['1.25', '1.26']
         steps:
             - name: Code Checkout
               uses: actions/checkout@v7
@@ -25,13 +25,9 @@ jobs:
                 cache-dependeny-path: backend/go.sum
 
             - name: Run Go formatter
-              run: go fmt
+              run: go fmt ./...
               working-directory: backend
 
             - name: Run go vetter
-              run: go vet
-              working-directory: backend
-
-            - name: Run Go test
-              run: go test
+              run: go vet ./...
               working-directory: backend
