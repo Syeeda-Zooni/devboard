@@ -21,8 +21,8 @@ jobs:
             - name: Setup Go Lang
               uses: actions/setup-go@v7
               with:
-                go-version-file: 'go.mod'
-                cache-dependeny-path: 'go.sum'
+                go-version: ${{ matrix.go }}
+                cache-dependeny-path: backend/go.sum
 
             - name: Run Go formatter
               run: go fmt
