@@ -57,7 +57,7 @@ jobs:
 
   build-and-push:
     needs: [lint-frontend,lint-backend]
-    runs-on: ubunt-latest
+    runs-on: ubuntu-latest
     strategy:
         matrix:
             folder: ['frontend','backend']
