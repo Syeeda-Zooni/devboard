@@ -1,8 +1,7 @@
 name: CI
 
 on:
-  push:
-    branches: [feat/matrix-docker]
+  workflow_dispatch:
 
 jobs:
   lint-frontend:
