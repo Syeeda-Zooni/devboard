@@ -25,7 +25,7 @@ jobs:
               run: docker build -t devboard/${{ matrix.folder }}:latest .
 
             - name: Run Trivy vulnerability scanner
-              uses: aquasecurity/trivy-action@0.36.0 # Best practice: pin to a specific commit SHA
+              uses: aquasecurity/trivy-action@v0.36.0
               with:
                image-ref: 'devboard/${{ matrix.folder }}:latest'
                format: 'table'
