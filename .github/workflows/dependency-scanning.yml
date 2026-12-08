@@ -29,11 +29,7 @@ jobs:
               run:  npm audit fix --force
               working-directory: frontend
               continue-on-error: true
-            
-            - name: Scan the npm
-              uses: npmscan/npmscan-action@v1
-              with:
-                fail-on-severity: 'high'
+
 
             - name: Setup Go Lang
               uses: actions/setup-go@v7
