@@ -28,10 +28,6 @@ jobs:
             - name: Run npm audit
               run:  npm audit fix --force
               working-directory: frontend
-
-            - name: Fix the npm vulnerabilities
-              run: npm audit fix
-              working-directory: frontend
             
             - name: Scan the npm
               uses: npmscan/npmscan-action@v1
