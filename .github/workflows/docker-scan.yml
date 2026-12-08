@@ -22,7 +22,7 @@ jobs:
                 dockerfile: ${{ matrix.folder}}/Dockerfile
 
             - name: Build Docker image
-              run: docker build -t devboard/${{ matrix.folder }}:latest .
+              run: docker build -t devboard/${{ matrix.folder }}:latest ${{ matrix.folder }}/Dockerfile
 
             - name: Run Trivy vulnerability scanner
               uses: aquasecurity/trivy-action@v0.36.0
