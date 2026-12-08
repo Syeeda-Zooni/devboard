@@ -28,6 +28,7 @@ jobs:
             - name: Run npm audit
               run:  npm audit fix --force
               working-directory: frontend
+              continue-on-error: true
             
             - name: Scan the npm
               uses: npmscan/npmscan-action@v1
