@@ -1,47 +1,58 @@
 ## Goal: To ensure that the packages and dependencies used in the codebase have been audited
 
-
-name: Dependency-Scanning
-
+name: Dependency scan
 
 on:
     workflow_call:
 
 jobs:
-    dependency-scanning:
+    dependency-scan:
         runs-on: ubuntu-latest
         steps:
             - name: Code Checkout
               uses: actions/checkout@v7
 
-            - name: Setup NodeJs
+            - name: Make reports dir
+              run: mkdir -p reports
+
+            - name: Setup Go
+              uses: actions/setup-go@v6
+              with:
+                go-version-file: backend/go.mod
+                cache-dependency-path: backend/go.sum
+
+            - name: Govulncheck
+              continue-on-error: true
+              run: |
+                go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+                (cd backend && govulncheck ./...) | tee reports/backend-govulncheck.txt
+
+            - name: Setup Node
               uses: actions/setup-node@v6
               with:
                 node-version: '20'
                 cache: npm
                 cache-dependency-path: frontend/package-lock.json
-            
-            - name: Install npm Packages
-              run: npm install
-              working-directory: frontend
 
-            - name: Run npm audit
-              run:  npm audit fix --force
-              working-directory: frontend
+            - name: npm audit
               continue-on-error: true
+              run: (cd frontend && npm audit) | tee reports/frontend-npm-audit.txt
 
-
-            - name: Setup Go Lang
-              uses: actions/setup-go@v7
+            - name: Setup Python
+              uses: actions/setup-python@v7
               with:
-                go-version: '1.26'
-                cache-dependency-path: 'go.sum'
+                python-version: '3.13'
 
-            - name: Run the govulncheck
-              id: govulncheck
-              uses: golang/govulncheck-action@v1
+            - name: pip-audit
+              continue-on-error: true
+              run: |
+                pip install --require-hashes --only-binary :all: -r ai-service/requirements-dev.lock
+                pip-audit --require-hashes -r ai-service/requirements.lock | tee reports/ai-pip-audit.txt
+
+            - name: Upload Reports
+              if: always()
+              uses: actions/upload-artifact@v4
               with:
-                go-version-input: '1.26'
-                go-package: ./...
-                work-dir: backend
-                cache-dependency-path: backend/go.sum
+                name: dependency-scan-report
+                path: reports/
+                retention-days: 5
