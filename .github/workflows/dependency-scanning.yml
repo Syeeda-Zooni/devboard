@@ -26,7 +26,7 @@ jobs:
               working-directory: frontend
 
             - name: Run npm audit
-              run: npm audit fix --force
+              run:  npm audit fix --force
               working-directory: frontend
 
             - name: Fix the npm vulnerabilities
