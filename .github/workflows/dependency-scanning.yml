@@ -36,10 +36,9 @@ jobs:
               with:
                 go-version: '1.26'
                 cache-dependency-path: 'go.sum'
-            
-            - name: Install the Govulncheck
-              run: go install github.com/securego/govulncheck/cmd/govulncheck@latest
-
-            - name: Run the Govulncheck
-              run: govulncheck ./...
-              working-directory: backend
+        
+            - name: Run the govulncheck
+              id: govulncheck
+              uses: golang/govulncheck-action@v1
+              with:
+                go-version-input: '1.24.x'
