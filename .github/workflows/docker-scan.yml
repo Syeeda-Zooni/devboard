@@ -1,0 +1,35 @@
+## Goal: Ensure that all the docker files and images are security tested
+
+
+name: Docker Scan
+
+on:
+    workflow_call:
+
+jobs:
+    docker-file-lint-and-scan:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                folder: [ "frontend","backend"]
+        steps:
+            - name: Code Checkout
+              uses: actions/checkout@v7
+
+            - name: Lint Dockerfile with Hadolint
+              uses: hadolint/hadolint-action@v3.1.0
+              with:
+                dockerfile: ${{ matrix.folder}}/Dockerfile
+
+            - name: Build Docker image
+              run: docker build -t devboard/${{ matrix.folder }}:latest .
+
+            - name: Run Trivy vulnerability scanner
+              uses: aquasecurity/trivy-action@0.36.0 # Best practice: pin to a specific commit SHA
+              with:
+               image-ref: 'devboard/${{ matrix.folder }}:latest'
+               format: 'table'
+               exit-code: '1'
+               ignore-unfixed: true
+               vuln-type: 'os,library'
+               severity: 'CRITICAL,HIGH'
